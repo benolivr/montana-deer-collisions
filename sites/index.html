@@ -7,7 +7,23 @@
     <meta name="description" content="The 104 miles of Montana state highway with the most expected deer carcasses per mile, 2016-2025, with mileposts, nearby towns and confidence. Map and table to download.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2370002e'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3EBO%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <style>
+        #map { height: min(620px, 75vh); border: 1px solid var(--rule); background: #e8e6df; font-family: var(--sans); }
+        #map:focus-visible { outline: 3px solid var(--maroon); outline-offset: 2px; }
+        .num-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff;
+            font: 700 12px/1 var(--sans); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+        .leaflet-popup-content { font-family: var(--sans); font-size: 13.5px; line-height: 1.45; margin: 12px 14px; }
+        .leaflet-popup-content h4 { font-size: 15px; margin: 0 0 4px; }
+        .leaflet-popup-content dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 12px; margin: 6px 0 0; }
+        .leaflet-popup-content dt { color: var(--muted); }
+        .leaflet-popup-content dd { margin: 0; font-variant-numeric: tabular-nums; }
+        .map-legend { background: rgba(255,249,236,.94); padding: 8px 10px; border: 1px solid var(--rule); font: 12.5px/1.5 var(--sans); }
+        .map-legend b { display: block; margin-bottom: 2px; }
+        .map-legend span { display: inline-block; width: 22px; height: 5px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+        button.zoom { font: 600 .78rem var(--sans); color: var(--maroon); background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 3px 9px; cursor: pointer; }
+        button.zoom:hover, button.zoom:focus-visible { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+        tr.active td { background: #f7e3b5; }
         .wide { width: min(64rem, 100% - 32px); margin: 0 auto; }
         .stats { display: flex; flex-wrap: wrap; gap: 10px 40px; font-family: var(--sans); margin: 8px 0 28px; }
         .stats b { display: block; font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
@@ -65,12 +81,13 @@
                 <div><b>31</b><span>numbered sites (52 stretches)</span></div>
                 <div><b>55 mi</b><span>confirmed by crash reports</span></div>
             </div>
-            <figure class="map">
-                <a href="montana-deer-sites-map.png"><img src="montana-deer-sites-map.png" width="2800" height="1520" alt="Map of Montana showing 31 numbered deer-collision sites on state highways, concentrated in northwest Montana around Flathead Lake and in the southwest around Madison County, Dillon and Bozeman, with an enlarged panel of northwest Montana."></a>
-            </figure>
+            <div id="map" tabindex="0" role="region" aria-label="Interactive map of 31 numbered deer-collision sites on Montana state highways. Select a site for details."></div>
+            <noscript><img src="montana-deer-sites-map.png" width="2800" height="1520" alt="Map of Montana showing 31 numbered deer-collision sites on state highways."></noscript>
+            <p class="note" style="margin-top:8px">Select a stretch or number for details, or use Show in the table below. Basemap: Esri World Light Gray Canvas.</p>
             <p class="links downloads">
-                <a href="montana-deer-sites-map.png" download>Download map (PNG, 2,800 × 1,520 px, 817 KB)</a>
+                <a href="montana-deer-sites-map.png" download>Download static map (PNG, 2,800 × 1,520 px, 817 KB)</a>
                 <a href="montana-deer-sites.csv" download>Download table (CSV, 52 rows, 5 KB)</a>
+                <a href="montana-deer-sites.geojson" download>Download stretches (GeoJSON)</a>
             </p>
 
             <h2>Every location</h2>
@@ -85,7 +102,7 @@
             <thead><tr>
             <th>Site</th><th>Highway</th><th>County</th><th class="num">Mileposts</th><th class="num">Miles</th><th>Near</th>
             <th class="num">Deer carcasses<br>2016-2025</th><th class="num">Per mile<br>per year</th><th class="num">Daily<br>traffic</th>
-            <th>Confidence</th><th class="num">Years in<br>top 1%</th><th class="num">Lat, Lon</th>
+            <th>Confidence</th><th class="num">Years in<br>top 1%</th><th class="num">Map</th>
             </tr></thead>
             <tbody>
             <tr class="grp">
@@ -100,7 +117,7 @@
     <td class="num">5,450</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">47.8707, -114.2666</td>
+    <td class="num"><button class="zoom" type="button" data-row="0" aria-label="Show site 1, US-93 mileposts 77.6 to 89.5, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
@@ -113,7 +130,7 @@
     <td class="num">8,644</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">48.0138, -114.2237</td>
+    <td class="num"><button class="zoom" type="button" data-row="1" aria-label="Show site 1, US-93 mileposts 90.5 to 104.5, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">2</td>
     <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
@@ -126,7 +143,7 @@
     <td class="num">1,592</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">1 of 6</td>
-    <td class="num">48.1124, -115.4142</td>
+    <td class="num"><button class="zoom" type="button" data-row="2" aria-label="Show site 2, US-2 mileposts 53.0 to 54.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
@@ -139,7 +156,7 @@
     <td class="num">1,628</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">48.0798, -115.3794</td>
+    <td class="num"><button class="zoom" type="button" data-row="3" aria-label="Show site 2, US-2 mileposts 56.0 to 57.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
@@ -152,7 +169,7 @@
     <td class="num">1,628</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">48.0320, -115.3227</td>
+    <td class="num"><button class="zoom" type="button" data-row="4" aria-label="Show site 2, US-2 mileposts 59.0 to 65.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
@@ -165,7 +182,7 @@
     <td class="num">1,628</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">1 of 6</td>
-    <td class="num">48.0785, -115.2257</td>
+    <td class="num"><button class="zoom" type="button" data-row="5" aria-label="Show site 2, US-2 mileposts 67.0 to 69.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
@@ -178,7 +195,7 @@
     <td class="num">1,461</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">48.0870, -115.1559</td>
+    <td class="num"><button class="zoom" type="button" data-row="6" aria-label="Show site 2, US-2 mileposts 70.0 to 73.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
@@ -191,7 +208,7 @@
     <td class="num">1,741</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">48.0345, -115.0691</td>
+    <td class="num"><button class="zoom" type="button" data-row="7" aria-label="Show site 2, US-2 mileposts 75.0 to 79.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">3</td>
     <td><img class="shield" src="shields/MT-200.svg" alt="MT-200" title="MT-200" height="24"></td>
@@ -204,7 +221,7 @@
     <td class="num">2,030</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">47.4952, -111.9060</td>
+    <td class="num"><button class="zoom" type="button" data-row="8" aria-label="Show site 3, MT-200 mileposts 128.3 to 129.3, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/MT-200.svg" alt="MT-200" title="MT-200" height="24"></td>
@@ -217,7 +234,7 @@
     <td class="num">2,030</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">47.4950, -111.8410</td>
+    <td class="num"><button class="zoom" type="button" data-row="9" aria-label="Show site 3, MT-200 mileposts 131.3 to 132.3, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/MT-200.svg" alt="MT-200" title="MT-200" height="24"></td>
@@ -230,7 +247,7 @@
     <td class="num">2,463</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">47.5168, -111.7560</td>
+    <td class="num"><button class="zoom" type="button" data-row="10" aria-label="Show site 3, MT-200 mileposts 134.3 to 138.3, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">4</td>
     <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
@@ -243,7 +260,7 @@
     <td class="num">3,273</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">48.7522, -114.8830</td>
+    <td class="num"><button class="zoom" type="button" data-row="11" aria-label="Show site 4, US-93 mileposts 165.0 to 168.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
@@ -256,7 +273,7 @@
     <td class="num">3,273</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">1 of 6</td>
-    <td class="num">48.7934, -114.9375</td>
+    <td class="num"><button class="zoom" type="button" data-row="12" aria-label="Show site 4, US-93 mileposts 170.0 to 171.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
@@ -269,7 +286,7 @@
     <td class="num">3,273</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">48.8367, -114.9687</td>
+    <td class="num"><button class="zoom" type="button" data-row="13" aria-label="Show site 4, US-93 mileposts 173.0 to 175.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
@@ -282,7 +299,7 @@
     <td class="num">4,450</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">2 of 6</td>
-    <td class="num">48.8660, -115.0273</td>
+    <td class="num"><button class="zoom" type="button" data-row="14" aria-label="Show site 4, US-93 mileposts 177.0 to 178.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">5</td>
     <td><img class="shield" src="shields/MT-35.svg" alt="MT-35" title="MT-35" height="24"></td>
@@ -295,7 +312,7 @@
     <td class="num">7,643</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">48.1483, -114.1093</td>
+    <td class="num"><button class="zoom" type="button" data-row="15" aria-label="Show site 5, MT-35 mileposts 35.0 to 40.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">6</td>
     <td><img class="shield" src="shields/I-15.svg" alt="I-15" title="I-15" height="24"></td>
@@ -308,7 +325,7 @@
     <td class="num">4,490</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">45.1637, -112.7038</td>
+    <td class="num"><button class="zoom" type="button" data-row="16" aria-label="Show site 6, I-15 mileposts 57.0 to 60.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/I-15.svg" alt="I-15" title="I-15" height="24"></td>
@@ -321,7 +338,7 @@
     <td class="num">4,485</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">1 of 6</td>
-    <td class="num">45.2340, -112.6396</td>
+    <td class="num"><button class="zoom" type="button" data-row="17" aria-label="Show site 6, I-15 mileposts 64.0 to 65.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">7</td>
     <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
@@ -334,7 +351,7 @@
     <td class="num">3,083</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">47.0504, -113.3892</td>
+    <td class="num"><button class="zoom" type="button" data-row="18" aria-label="Show site 7, MT-83 mileposts 3.0 to 4.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
@@ -347,7 +364,7 @@
     <td class="num">3,083</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">47.1013, -113.4022</td>
+    <td class="num"><button class="zoom" type="button" data-row="19" aria-label="Show site 7, MT-83 mileposts 7.0 to 8.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
@@ -360,7 +377,7 @@
     <td class="num">3,211</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">47.1493, -113.4693</td>
+    <td class="num"><button class="zoom" type="button" data-row="20" aria-label="Show site 7, MT-83 mileposts 12.0 to 13.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
@@ -373,7 +390,7 @@
     <td class="num">1,992</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">47.1891, -113.4898</td>
+    <td class="num"><button class="zoom" type="button" data-row="21" aria-label="Show site 7, MT-83 mileposts 15.0 to 16.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">8</td>
     <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
@@ -386,7 +403,7 @@
     <td class="num">3,693</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">2 of 6</td>
-    <td class="num">48.1060, -114.6298</td>
+    <td class="num"><button class="zoom" type="button" data-row="22" aria-label="Show site 8, US-2 mileposts 101.1 to 102.1, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
@@ -399,7 +416,7 @@
     <td class="num">3,693</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">2 of 6</td>
-    <td class="num">48.0961, -114.5481</td>
+    <td class="num"><button class="zoom" type="button" data-row="23" aria-label="Show site 8, US-2 mileposts 105.1 to 107.1, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">9</td>
     <td><img class="shield" src="shields/MT-28.svg" alt="MT-28" title="MT-28" height="24"></td>
@@ -412,7 +429,7 @@
     <td class="num">2,143</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">2 of 6</td>
-    <td class="num">47.5806, -114.6260</td>
+    <td class="num"><button class="zoom" type="button" data-row="24" aria-label="Show site 9, MT-28 mileposts 16.0 to 18.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">10</td>
     <td><img class="shield" src="shields/MT-287.svg" alt="MT-287" title="MT-287" height="24"></td>
@@ -425,7 +442,7 @@
     <td class="num">1,364</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">45.3420, -112.1143</td>
+    <td class="num"><button class="zoom" type="button" data-row="25" aria-label="Show site 10, MT-287 mileposts 24.0 to 25.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/MT-287.svg" alt="MT-287" title="MT-287" height="24"></td>
@@ -438,7 +455,7 @@
     <td class="num">1,730</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">45.3819, -112.1370</td>
+    <td class="num"><button class="zoom" type="button" data-row="26" aria-label="Show site 10, MT-287 mileposts 27.0 to 28.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">11</td>
     <td><img class="shield" src="shields/MT-41.svg" alt="MT-41" title="MT-41" height="24"></td>
@@ -451,7 +468,7 @@
     <td class="num">2,871</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">45.5113, -112.3737</td>
+    <td class="num"><button class="zoom" type="button" data-row="27" aria-label="Show site 11, MT-41 mileposts 23.4 to 25.4, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">12</td>
     <td><img class="shield" src="shields/I-90.svg" alt="I-90" title="I-90" height="24"></td>
@@ -464,7 +481,7 @@
     <td class="num">7,565</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">47.2019, -114.9248</td>
+    <td class="num"><button class="zoom" type="button" data-row="28" aria-label="Show site 12, I-90 mileposts 44.8 to 46.8, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">13</td>
     <td><img class="shield" src="shields/MT-41.svg" alt="MT-41" title="MT-41" height="24"></td>
@@ -477,7 +494,7 @@
     <td class="num">2,326</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">45.6394, -112.3082</td>
+    <td class="num"><button class="zoom" type="button" data-row="29" aria-label="Show site 13, MT-41 mileposts 49.1 to 50.1, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/MT-41.svg" alt="MT-41" title="MT-41" height="24"></td>
@@ -490,7 +507,7 @@
     <td class="num">2,349</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">45.7036, -112.2705</td>
+    <td class="num"><button class="zoom" type="button" data-row="30" aria-label="Show site 13, MT-41 mileposts 54.1 to 55.1, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">14</td>
     <td><img class="shield" src="shields/US-191.svg" alt="US-191" title="US-191" height="24"></td>
@@ -503,7 +520,7 @@
     <td class="num">16,244</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">5 of 6</td>
-    <td class="num">45.5917, -111.1971</td>
+    <td class="num"><button class="zoom" type="button" data-row="31" aria-label="Show site 14, US-191 mileposts 75.8 to 76.8, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-191.svg" alt="US-191" title="US-191" height="24"></td>
@@ -516,7 +533,7 @@
     <td class="num">13,677</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">5 of 6</td>
-    <td class="num">45.6348, -111.1968</td>
+    <td class="num"><button class="zoom" type="button" data-row="32" aria-label="Show site 14, US-191 mileposts 78.8 to 79.8, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">15</td>
     <td><img class="shield" src="shields/MT-287.svg" alt="MT-287" title="MT-287" height="24"></td>
@@ -529,7 +546,7 @@
     <td class="num">1,904</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">45.4697, -112.2063</td>
+    <td class="num"><button class="zoom" type="button" data-row="33" aria-label="Show site 15, MT-287 mileposts 34.0 to 35.0, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/MT-287.svg" alt="MT-287" title="MT-287" height="24"></td>
@@ -542,7 +559,7 @@
     <td class="num">1,843</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">45.4937, -112.2562</td>
+    <td class="num"><button class="zoom" type="button" data-row="34" aria-label="Show site 15, MT-287 mileposts 37.0 to 38.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">16</td>
     <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
@@ -555,7 +572,7 @@
     <td class="num">11,507</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">5 of 6</td>
-    <td class="num">47.7024, -114.1820</td>
+    <td class="num"><button class="zoom" type="button" data-row="35" aria-label="Show site 16, US-93 mileposts 61.5 to 62.5, on the map">Show</button></td>
     </tr><tr class="cont">
     <td class="num site"></td>
     <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
@@ -568,7 +585,7 @@
     <td class="num">11,507</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">47.7251, -114.2082</td>
+    <td class="num"><button class="zoom" type="button" data-row="36" aria-label="Show site 16, US-93 mileposts 63.5 to 64.5, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">17</td>
     <td><img class="shield" src="shields/I-90.svg" alt="I-90" title="I-90" height="24"><img class="shield" src="shields/US-191.svg" alt="US-191" title="US-191" height="24"></td>
@@ -581,7 +598,7 @@
     <td class="num">16,106</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">45.6443, -110.5785</td>
+    <td class="num"><button class="zoom" type="button" data-row="37" aria-label="Show site 17, I-90/US-191 mileposts 332.2 to 333.2, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">18</td>
     <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
@@ -594,7 +611,7 @@
     <td class="num">2,220</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">2 of 6</td>
-    <td class="num">48.0406, -114.8342</td>
+    <td class="num"><button class="zoom" type="button" data-row="38" aria-label="Show site 18, US-2 mileposts 88.1 to 90.1, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">19</td>
     <td><img class="shield" src="shields/MT-287.svg" alt="MT-287" title="MT-287" height="24"></td>
@@ -607,7 +624,7 @@
     <td class="num">3,587</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">45.3330, -111.7411</td>
+    <td class="num"><button class="zoom" type="button" data-row="39" aria-label="Show site 19, MT-287 mileposts 1.0 to 2.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">20</td>
     <td><img class="shield" src="shields/US-89.svg" alt="US-89" title="US-89" height="24"></td>
@@ -620,7 +637,7 @@
     <td class="num">6,708</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">45.6247, -110.5779</td>
+    <td class="num"><button class="zoom" type="button" data-row="40" aria-label="Show site 20, US-89 mileposts 51.2 to 52.2, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">21</td>
     <td><img class="shield" src="shields/US-12.svg" alt="US-12" title="US-12" height="24"></td>
@@ -633,7 +650,7 @@
     <td class="num">6,084</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">46.5978, -112.1040</td>
+    <td class="num"><button class="zoom" type="button" data-row="41" aria-label="Show site 21, US-12 mileposts 39.0 to 40.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">22</td>
     <td><img class="shield" src="shields/I-15.svg" alt="I-15" title="I-15" height="24"></td>
@@ -646,7 +663,7 @@
     <td class="num">4,426</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">47.2403, -111.7312</td>
+    <td class="num"><button class="zoom" type="button" data-row="42" aria-label="Show site 22, I-15 mileposts 252.5 to 253.5, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">23</td>
     <td><img class="shield" src="shields/US-287.svg" alt="US-287" title="US-287" height="24"></td>
@@ -659,7 +676,7 @@
     <td class="num">2,651</td>
     <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">45.3380, -111.7078</td>
+    <td class="num"><button class="zoom" type="button" data-row="43" aria-label="Show site 23, US-287 mileposts 47.1 to 48.1, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">24</td>
     <td><img class="shield" src="shields/US-287.svg" alt="US-287" title="US-287" height="24"></td>
@@ -672,7 +689,7 @@
     <td class="num">4,187</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">45.4288, -111.7313</td>
+    <td class="num"><button class="zoom" type="button" data-row="44" aria-label="Show site 24, US-287 mileposts 54.1 to 55.1, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">25</td>
     <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
@@ -685,7 +702,7 @@
     <td class="num">1,544</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">47.5209, -113.7030</td>
+    <td class="num"><button class="zoom" type="button" data-row="45" aria-label="Show site 25, MT-83 mileposts 41.1 to 42.1, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">26</td>
     <td><img class="shield" src="shields/MT-200.svg" alt="MT-200" title="MT-200" height="24"><img class="shield" src="shields/US-89.svg" alt="US-89" title="US-89" height="24"></td>
@@ -698,7 +715,7 @@
     <td class="num">4,500</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">3 of 6</td>
-    <td class="num">47.5419, -111.6895</td>
+    <td class="num"><button class="zoom" type="button" data-row="46" aria-label="Show site 26, MT-200/US-89 mileposts 7.5 to 8.5, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">27</td>
     <td><img class="shield" src="shields/MT-35.svg" alt="MT-35" title="MT-35" height="24"></td>
@@ -711,7 +728,7 @@
     <td class="num">6,420</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">1 of 6</td>
-    <td class="num">48.0270, -114.0709</td>
+    <td class="num"><button class="zoom" type="button" data-row="47" aria-label="Show site 27, MT-35 mileposts 28.0 to 29.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">28</td>
     <td><img class="shield" src="shields/I-15.svg" alt="I-15" title="I-15" height="24"></td>
@@ -724,7 +741,7 @@
     <td class="num">25,860</td>
     <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
     <td class="num">4 of 6</td>
-    <td class="num">46.5886, -111.9954</td>
+    <td class="num"><button class="zoom" type="button" data-row="48" aria-label="Show site 28, I-15 mileposts 191.4 to 192.4, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">29</td>
     <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
@@ -737,7 +754,7 @@
     <td class="num">1,405</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">1 of 6</td>
-    <td class="num">47.7048, -113.8132</td>
+    <td class="num"><button class="zoom" type="button" data-row="49" aria-label="Show site 29, MT-83 mileposts 55.1 to 56.1, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">30</td>
     <td><img class="shield" src="shields/MT-35.svg" alt="MT-35" title="MT-35" height="24"></td>
@@ -750,7 +767,7 @@
     <td class="num">4,292</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">1 of 6</td>
-    <td class="num">47.6903, -114.0525</td>
+    <td class="num"><button class="zoom" type="button" data-row="50" aria-label="Show site 30, MT-35 mileposts 3.0 to 4.0, on the map">Show</button></td>
     </tr><tr class="grp">
     <td class="num site">31</td>
     <td><img class="shield" src="shields/MT-82.svg" alt="MT-82" title="MT-82" height="24"></td>
@@ -763,7 +780,7 @@
     <td class="num">7,826</td>
     <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
     <td class="num">1 of 6</td>
-    <td class="num">48.0949, -114.1400</td>
+    <td class="num"><button class="zoom" type="button" data-row="51" aria-label="Show site 31, MT-82 mileposts 4.0 to 5.1, on the map">Show</button></td>
     </tr>
             </tbody>
             </table>
@@ -791,5 +808,95 @@
             </span>
         </div>
     </footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+    (function () {
+        var COLORS = { A: "#123a73", B: "#2f6fbf", C: "#7fb0e6" };
+        var WEIGHT = { A: 6, B: 5, C: 4 };
+        var LABELS = { A: "A · Confirmed", B: "B · Persistent", C: "C · Watch list" };
+        var map = L.map("map", { scrollWheelZoom: false, zoomSnap: 0.25 });
+        var MONTANA = [[44.35, -116.05], [49.0, -104.04]];
+        map.fitBounds(MONTANA);
+        // the box can change size after fonts and layout settle: re-fit until the reader moves the map
+        var touched = false;
+        map.on("zoomstart movestart", function (e) { if (e.hard !== true && map._loaded && fitting === false) touched = true; });
+        var fitting = false;
+        function refit() { map.invalidateSize(); if (!touched) { fitting = true; map.fitBounds(MONTANA, { animate: false }); fitting = false; } }
+        window.addEventListener("load", refit);
+        if (window.ResizeObserver) new ResizeObserver(refit).observe(document.getElementById("map"));
+        var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+        L.tileLayer(ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 16, attribution: "Basemap: Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community"
+        }).addTo(map);
+        L.tileLayer(ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, pane: "shadowPane" }).addTo(map);
+        map.on("focus", function () { map.scrollWheelZoom.enable(); });
+        map.on("blur", function () { map.scrollWheelZoom.disable(); });
+
+        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+        function fmt(n) { return Number(n).toLocaleString("en-US"); }
+        function popup(p) {
+            return "<h4>Site " + p.site + " · " + esc(p.highway) + "</h4>" +
+                "<div>" + esc(p.location) + ", " + esc(p.county) + " County</div>" +
+                "<dl><dt>Mileposts</dt><dd>" + p.milepost_from.toFixed(1) + "–" + p.milepost_to.toFixed(1) + " (" + p.miles + " mi)</dd>" +
+                "<dt>Deer carcasses</dt><dd>" + fmt(p.deer_carcasses_2016_2025) + " (2016–2025)</dd>" +
+                "<dt>Per mile per year</dt><dd>" + p.per_mile_per_year.toFixed(1) + "</dd>" +
+                "<dt>Daily traffic</dt><dd>" + fmt(p.daily_traffic_2025) + "</dd>" +
+                "<dt>Confidence</dt><dd>" + LABELS[p.confidence] + "</dd>" +
+                "<dt>Years in top 1%</dt><dd>" + esc(p.years_in_top_1pct) + "</dd>" +
+                "<dt>Mule deer</dt><dd>" + Math.round(p.mule_deer_share * 100) + "% of carcasses</dd></dl>";
+        }
+
+        var byRow = {}, sites = {};
+        fetch("montana-deer-sites.geojson").then(function (r) { return r.json(); }).then(function (gj) {
+            var order = { C: 0, B: 1, A: 2 };
+            gj.features.sort(function (a, b) { return order[a.properties.confidence] - order[b.properties.confidence]; });
+            gj.features.forEach(function (f) {
+                var p = f.properties;
+                L.geoJSON(f, { style: { color: "#fff", weight: WEIGHT[p.confidence] + 4, opacity: 0.95, lineCap: "round" }, interactive: false }).addTo(map);
+                var line = L.geoJSON(f, { style: { color: COLORS[p.confidence], weight: WEIGHT[p.confidence], opacity: 1, lineCap: "round" } })
+                    .bindPopup(popup(p), { maxWidth: 300 })
+                    .on("click", function () { highlight(p.row); })
+                    .addTo(map);
+                byRow[p.row] = line;
+                var s = sites[p.site] || (sites[p.site] = { best: "C", bounds: L.latLngBounds([]), first: p.row });
+                s.bounds.extend(line.getBounds());
+                if (order[p.confidence] > order[s.best]) s.best = p.confidence;
+                if (p.row < s.first) s.first = p.row;
+            });
+            Object.keys(sites).forEach(function (k) {
+                var s = sites[k];
+                L.marker(s.bounds.getCenter(), {
+                    icon: L.divIcon({ className: "", html: '<div class="num-icon" style="background:' + COLORS[s.best] + '">' + k + "</div>", iconSize: [24, 24], iconAnchor: [12, 30] }),
+                    title: "Site " + k, keyboard: true, riseOnHover: true
+                }).on("click", function () { map.fitBounds(s.bounds.pad(0.6), { maxZoom: 12 }); byRow[s.first].openPopup(); highlight(s.first); }).addTo(map);
+            });
+        });
+
+        var legend = L.control({ position: "bottomleft" });
+        legend.onAdd = function () {
+            var d = L.DomUtil.create("div", "map-legend");
+            d.innerHTML = "<b>Confidence</b>" + ["A", "B", "C"].map(function (k) {
+                return '<div><span style="background:' + COLORS[k] + '"></span>' + LABELS[k] + "</div>"; }).join("");
+            return d;
+        };
+        legend.addTo(map);
+
+        function highlight(row) {
+            document.querySelectorAll("tr.active").forEach(function (tr) { tr.classList.remove("active"); });
+            var b = document.querySelector('button.zoom[data-row="' + row + '"]');
+            if (b) b.closest("tr").classList.add("active");
+        }
+        document.querySelectorAll("button.zoom").forEach(function (b) {
+            b.addEventListener("click", function () {
+                var row = +b.dataset.row, line = byRow[row];
+                if (!line) return;
+                document.getElementById("map").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+                map.fitBounds(line.getBounds().pad(1.5), { maxZoom: 13 });
+                line.openPopup();
+                highlight(row);
+            });
+        });
+    })();
+    </script>
 </body>
 </html>
