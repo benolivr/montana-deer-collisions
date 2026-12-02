@@ -34,9 +34,11 @@
         .note { font-family: var(--sans); font-size: .9rem; color: var(--muted); max-width: 48rem; }
         .legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: var(--sans); font-size: .9rem; margin: 4px 0 18px; }
         .scroll { overflow-x: auto; border-top: 2px solid var(--ink); }
-        table { border-collapse: collapse; width: 100%; min-width: 1060px; font-family: var(--sans); font-size: .85rem; background: var(--paper); }
-        th { text-align: left; font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 10px 10px 8px; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
-        td { padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+        /* the table breaks out of the 64rem column (up to 82rem) so it fits without scrolling on desktop */
+        .wide .scroll { width: min(82rem, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+        table { border-collapse: collapse; width: 100%; min-width: 1000px; font-family: var(--sans); font-size: .85rem; background: var(--paper); }
+        th { text-align: left; font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 10px 8px 8px; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+        td { padding: 7px 8px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
         tr.grp td { border-top: 1.5px solid var(--muted); }
         tbody tr:hover td { background: var(--cream); }
         .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
@@ -83,7 +85,7 @@
             </div>
             <div id="map" tabindex="0" role="region" aria-label="Interactive map of 31 numbered deer-collision sites on Montana state highways. Select a site for details."></div>
             <noscript><img src="montana-deer-sites-map.png" width="2800" height="1520" alt="Map of Montana showing 31 numbered deer-collision sites on state highways."></noscript>
-            <p class="note" style="margin-top:8px">Select a stretch or number for details, or use Show in the table below. Basemap: Esri World Light Gray Canvas.</p>
+            <p class="note" style="margin-top:8px">Select a stretch or number for details, or use Show in the table below. Basemap: Esri World Topographic Map.</p>
             <p class="links downloads">
                 <a href="montana-deer-sites-map.png" download>Download static map (PNG, 2,800 × 1,520 px, 817 KB)</a>
                 <a href="montana-deer-sites.csv" download>Download table (CSV, 52 rows, 5 KB)</a>
@@ -824,11 +826,9 @@
         function refit() { map.invalidateSize(); if (!touched) { fitting = true; map.fitBounds(MONTANA, { animate: false }); fitting = false; } }
         window.addEventListener("load", refit);
         if (window.ResizeObserver) new ResizeObserver(refit).observe(document.getElementById("map"));
-        var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
-        L.tileLayer(ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-            maxZoom: 16, attribution: "Basemap: Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community"
-        }).addTo(map);
-        L.tileLayer(ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, pane: "shadowPane" }).addTo(map);
+        var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+        var credit = "Basemap: Esri, HERE, Garmin, USGS, &copy; OpenStreetMap contributors, and the GIS user community";
+        L.tileLayer(ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: credit }).addTo(map);
         map.on("focus", function () { map.scrollWheelZoom.enable(); });
         map.on("blur", function () { map.scrollWheelZoom.disable(); });
 
