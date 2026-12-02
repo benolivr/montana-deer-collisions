@@ -85,7 +85,7 @@
             </div>
             <div id="map" tabindex="0" role="region" aria-label="Interactive map of 31 numbered deer-collision sites on Montana state highways. Select a site for details."></div>
             <noscript><img src="montana-deer-sites-map.png" width="2800" height="1520" alt="Map of Montana showing 31 numbered deer-collision sites on state highways."></noscript>
-            <p class="note" style="margin-top:8px">Select a stretch or number for details, or use Show in the table below. Basemap: Esri World Topographic Map.</p>
+            <p class="note" style="margin-top:8px">Select a stretch or number for details, or use Show in the table below. Basemap © OpenStreetMap contributors.</p>
             <p class="links downloads">
                 <a href="montana-deer-sites-map.png" download>Download static map (PNG, 2,800 × 1,520 px, 817 KB)</a>
                 <a href="montana-deer-sites.csv" download>Download table (CSV, 52 rows, 5 KB)</a>
@@ -826,9 +826,9 @@
         function refit() { map.invalidateSize(); if (!touched) { fitting = true; map.fitBounds(MONTANA, { animate: false }); fitting = false; } }
         window.addEventListener("load", refit);
         if (window.ResizeObserver) new ResizeObserver(refit).observe(document.getElementById("map"));
-        var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
-        var credit = "Basemap: Esri, HERE, Garmin, USGS, &copy; OpenStreetMap contributors, and the GIS user community";
-        L.tileLayer(ESRI + "World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: credit }).addTo(map);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
         map.on("focus", function () { map.scrollWheelZoom.enable(); });
         map.on("blur", function () { map.scrollWheelZoom.disable(); });
 
