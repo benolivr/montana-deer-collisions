@@ -1,0 +1,53 @@
+site,highway,county,milepost_from,milepost_to,miles,location,deer_carcasses_2016_2025,per_mile_per_year,daily_traffic_2025,confidence,years_in_top_1pct,crash_reports_agree,mule_deer_share,lat,lon
+1,US-93,Lake,77.6,89.5,12.0,at Dayton,1059,8.8,5450,A,3 of 6,yes,0.07,47.87066,-114.26663
+1,US-93,Flathead/Lake,90.5,104.5,14.0,at Lakeside,2571,18.4,8644,A,4 of 6,yes,0.0,48.01382,-114.22374
+2,US-2,Lincoln,53.0,54.0,1.0,20 mi S of Libby,71,7.1,1592,C,1 of 6,no,0.04,48.11237,-115.41417
+2,US-2,Lincoln,56.0,57.0,1.0,23 mi S of Libby,100,10.0,1628,B,4 of 6,no,0.07,48.07982,-115.37942
+2,US-2,Lincoln,59.0,65.0,6.0,27 mi S of Libby,596,9.9,1628,B,3 of 6,no,0.05,48.03201,-115.32271
+2,US-2,Lincoln,67.0,69.0,2.0,26 mi W of Marion,150,7.5,1628,C,1 of 6,no,0.16,48.07846,-115.22565
+2,US-2,Lincoln,70.0,73.0,3.0,23 mi W of Marion,284,9.5,1461,C,3 of 6,no,0.02,48.08696,-115.15593
+2,US-2,Lincoln,75.0,79.0,4.0,19 mi W of Marion,408,10.2,1741,B,4 of 6,no,0.03,48.03454,-115.06911
+3,MT-200,Cascade,128.3,129.3,1.0,at Simms,113,11.3,2030,A,4 of 6,yes,0.01,47.4952,-111.90603
+3,MT-200,Cascade,131.3,132.3,1.0,2 mi SW of Fort Shaw,89,8.9,2030,A,4 of 6,yes,0.08,47.49499,-111.84096
+3,MT-200,Cascade,134.3,138.3,4.0,2 mi SW of Sun River,472,11.8,2463,A,4 of 6,yes,0.05,47.51682,-111.75599
+4,US-93,Lincoln,165.0,168.0,3.0,2 mi SE of Fortine,261,8.7,3273,A,3 of 6,yes,0.02,48.75223,-114.88299
+4,US-93,Lincoln,170.0,171.0,1.0,2 mi NW of Fortine,64,6.4,3273,C,1 of 6,yes,0.0,48.79344,-114.93751
+4,US-93,Lincoln,173.0,175.0,2.0,5 mi SE of Eureka,171,8.6,3273,A,3 of 6,yes,0.0,48.83669,-114.96869
+4,US-93,Lincoln,177.0,178.0,1.0,2 mi SE of Eureka,81,8.1,4450,C,2 of 6,yes,0.0,48.86602,-115.02726
+5,MT-35,Flathead,35.0,40.0,5.0,6 mi N of Bigfork,463,9.3,7643,C,3 of 6,yes,0.0,48.14833,-114.10934
+6,I-15,Beaverhead,57.0,60.0,3.0,5 mi SW of Dillon,334,11.1,4490,A,3 of 6,yes,0.03,45.16368,-112.70376
+6,I-15,Beaverhead,64.0,65.0,1.0,1 mi N of Dillon,69,6.9,4485,C,1 of 6,yes,0.07,45.23398,-112.63962
+7,MT-83,Missoula,3.0,4.0,1.0,9 mi SE of Seeley Lake,71,7.1,3083,C,3 of 6,no,0.0,47.0504,-113.38924
+7,MT-83,Missoula,7.0,8.0,1.0,6 mi SE of Seeley Lake,71,7.1,3083,C,3 of 6,no,0.04,47.10135,-113.40223
+7,MT-83,Missoula,12.0,13.0,1.0,2 mi S of Seeley Lake,99,9.9,3211,C,4 of 6,no,0.0,47.14935,-113.46928
+7,MT-83,Missoula,15.0,16.0,1.0,1 mi NW of Seeley Lake,69,6.9,1992,C,3 of 6,no,0.0,47.18911,-113.48982
+8,US-2,Flathead,101.1,102.1,1.0,2 mi NE of Marion,69,6.9,3693,C,2 of 6,yes,0.16,48.10599,-114.62978
+8,US-2,Flathead,105.1,107.1,2.0,5 mi SW of Kila,210,10.5,3693,C,2 of 6,yes,0.01,48.09611,-114.5481
+9,MT-28,Sanders,16.0,18.0,2.0,8 mi S of Lonepine,210,10.5,2143,C,2 of 6,yes,0.77,47.58062,-114.626
+10,MT-287,Madison,24.0,25.0,1.0,1 mi N of Alder,100,10.0,1364,B,4 of 6,no,0.0,45.34197,-112.11432
+10,MT-287,Madison,27.0,28.0,1.0,4 mi N of Alder,79,7.9,1730,B,3 of 6,no,0.01,45.38185,-112.13697
+11,MT-41,Madison,23.4,25.4,2.0,3 mi SW of Twin Bridges,176,8.8,2871,A,3 of 6,yes,0.0,45.51126,-112.37369
+12,I-90,Mineral,44.8,46.8,2.0,1 mi NW of Superior,159,8.0,7565,A,3 of 6,yes,0.17,47.20186,-114.9248
+13,MT-41,Madison,49.1,50.1,1.0,1 mi S of Silver Star,89,8.9,2326,B,4 of 6,no,0.51,45.63943,-112.30822
+13,MT-41,Madison,54.1,55.1,1.0,4 mi NE of Silver Star,70,7.0,2349,B,3 of 6,no,0.8,45.7036,-112.27052
+14,US-191,Gallatin,75.8,76.8,1.0,at Gallatin Gateway,72,7.2,16244,A,5 of 6,yes,0.17,45.59172,-111.19705
+14,US-191,Gallatin,78.8,79.8,1.0,3 mi N of Gallatin Gateway,74,7.4,13677,A,5 of 6,yes,0.11,45.6348,-111.19679
+15,MT-287,Madison,34.0,35.0,1.0,1 mi NW of Sheridan,73,7.3,1904,B,4 of 6,no,0.01,45.46968,-112.20629
+15,MT-287,Madison,37.0,38.0,1.0,4 mi NW of Sheridan,72,7.2,1843,B,3 of 6,no,0.17,45.49365,-112.25618
+16,US-93,Lake,61.5,62.5,1.0,1 mi NW of Polson,68,6.8,11507,A,5 of 6,yes,0.1,47.70241,-114.18195
+16,US-93,Lake,63.5,64.5,1.0,3 mi NW of Polson,75,7.5,11507,A,4 of 6,yes,0.05,47.72509,-114.20824
+17,I-90/US-191,Park,332.2,333.2,1.0,2 mi SW of Livingston,134,13.4,16106,A,4 of 6,yes,0.15,45.6443,-110.57849
+18,US-2,Flathead,88.1,90.1,2.0,9 mi W of Marion,133,6.7,2220,C,2 of 6,no,0.03,48.04061,-114.83416
+19,MT-287,Madison,1.0,2.0,1.0,at Ennis,122,12.2,3587,B,4 of 6,no,0.55,45.33299,-111.74107
+20,US-89,Park,51.2,52.2,1.0,3 mi S of Livingston,121,12.1,6708,A,4 of 6,yes,0.02,45.62467,-110.57787
+21,US-12,Lewis And Clark,39.0,40.0,1.0,3 mi W of Helena,93,9.3,6084,A,4 of 6,yes,0.76,46.5978,-112.10398
+22,I-15,Cascade,252.5,253.5,1.0,3 mi SW of Cascade,83,8.3,4426,A,3 of 6,yes,0.28,47.24027,-111.73118
+23,US-287,Madison,47.1,48.1,1.0,2 mi SE of Ennis,77,7.7,2651,B,4 of 6,no,0.17,45.33804,-111.70775
+24,US-287,Madison,54.1,55.1,1.0,at Mc Allister,74,7.4,4187,A,3 of 6,yes,0.15,45.42878,-111.73134
+25,MT-83,Missoula,41.1,42.1,1.0,7 mi NW of Condon,74,7.4,1544,C,3 of 6,no,0.0,47.52089,-113.70298
+26,MT-200/US-89,Cascade,7.5,8.5,1.0,2 mi E of Sun River,69,6.9,4500,A,3 of 6,yes,0.1,47.54187,-111.68951
+27,MT-35,Flathead,28.0,29.0,1.0,3 mi S of Bigfork,68,6.8,6420,C,1 of 6,yes,0.01,48.02698,-114.07087
+28,I-15,Lewis And Clark,191.4,192.4,1.0,4 mi NW of Clancy,67,6.7,25860,A,4 of 6,yes,0.87,46.58861,-111.99535
+29,MT-83,Lake,55.1,56.1,1.0,16 mi NE of Pablo,67,6.7,1405,C,1 of 6,no,0.0,47.70481,-113.81325
+30,MT-35,Lake,3.0,4.0,1.0,5 mi E of Polson,64,6.4,4292,C,1 of 6,yes,0.06,47.69028,-114.05249
+31,MT-82,Flathead,4.0,5.1,1.0,5 mi E of Somers,64,6.4,7826,C,1 of 6,yes,0.0,48.0949,-114.14004

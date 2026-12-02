@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Deer-collision countermeasure sites · Ben Oliver</title>
+    <meta name="description" content="The 104 miles of Montana state highway with the most expected deer carcasses per mile, 2016-2025, with mileposts, nearby towns and confidence. Map and table to download.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2370002e'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3EBO%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        .wide { width: min(64rem, 100% - 32px); margin: 0 auto; }
+        .stats { display: flex; flex-wrap: wrap; gap: 10px 40px; font-family: var(--sans); margin: 8px 0 28px; }
+        .stats b { display: block; font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+        .stats span { font-size: .85rem; color: var(--muted); }
+        .map { margin: 0; }
+        .map img { width: 100%; border: 1px solid var(--rule); background: #fbfbf9; }
+        .downloads { margin-top: 14px; }
+        .note { font-family: var(--sans); font-size: .9rem; color: var(--muted); max-width: 48rem; }
+        .legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: var(--sans); font-size: .9rem; margin: 4px 0 18px; }
+        .scroll { overflow-x: auto; border-top: 2px solid var(--ink); }
+        table { border-collapse: collapse; width: 100%; min-width: 1060px; font-family: var(--sans); font-size: .85rem; background: var(--paper); }
+        th { text-align: left; font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 10px 10px 8px; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+        td { padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+        tr.grp td { border-top: 1.5px solid var(--muted); }
+        tbody tr:hover td { background: var(--cream); }
+        .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+        td.site { font-weight: 700; text-align: left; }
+        .shield { display: inline-block; height: 24px; width: auto; margin-right: 3px; vertical-align: middle; }
+        .sh { display: inline-block; font-weight: 800; font-size: .78rem; line-height: 1; padding: 4px 6px 2px; margin-right: 4px; min-width: 24px; text-align: center; }
+        .sh-i { background: #1f4e9c; color: #fff; border-top: 4px solid #c8102e; border-radius: 4px 4px 9px 9px; }
+        .sh-us { background: #fff; color: #111; border: 1.5px solid #111; border-radius: 3px 3px 9px 9px; }
+        .sh-mt, .sh-s { background: #fff; color: #111; border: 1.5px solid #111; border-radius: 3px; }
+        .pill { display: inline-block; white-space: nowrap; font-size: .78rem; font-weight: 700; padding: 3px 9px 2px; border-radius: 999px; }
+        .pill-a { background: #123a73; color: #fff; }
+        .pill-b { background: #2f6fbf; color: #fff; }
+        .pill-c { background: #7fb0e6; color: #0e2f5a; }
+        .fine { font-size: .95rem; color: var(--muted); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding"><a href="/index.html">Ben Oliver</a></div>
+            <nav>
+                <ul>
+                    <li><a href="/index.html#research">Research</a></li>
+                    <li><a href="/projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="/cv.html">CV</a></li>
+                    <li><a href="mailto:benoliver47@gmail.com">Email</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container"><div class="prose">
+            <p class="meta"><a href="../">Deer-vehicle collisions in Montana</a> / Countermeasure sites</p>
+            <h1>Where would deer-collision countermeasures prevent the most crashes?</h1>
+            <p class="lede">The 1-mile stretches of Montana state highway with the most deer carcasses expected per mile of road, from Montana Department of Transportation records, 2016-2025.</p>
+        </div></div>
+        <div class="wide">
+            <div class="stats">
+                <div><b>104 mi</b><span>1% of the state highway network</span></div>
+                <div><b>10,572</b><span>deer carcasses recorded there, 20% of the total</span></div>
+                <div><b>31</b><span>numbered sites (52 stretches)</span></div>
+                <div><b>55 mi</b><span>confirmed by crash reports</span></div>
+            </div>
+            <figure class="map">
+                <a href="montana-deer-sites-map.png"><img src="montana-deer-sites-map.png" width="2800" height="1520" alt="Map of Montana showing 31 numbered deer-collision sites on state highways, concentrated in northwest Montana around Flathead Lake and in the southwest around Madison County, Dillon and Bozeman, with an enlarged panel of northwest Montana."></a>
+            </figure>
+            <p class="links downloads">
+                <a href="montana-deer-sites-map.png" download>Download map (PNG, 2,800 × 1,520 px, 817 KB)</a>
+                <a href="montana-deer-sites.csv" download>Download table (CSV, 52 rows, 5 KB)</a>
+            </p>
+
+            <h2>Every location</h2>
+            <p class="note">Site numbers match the map. Mileposts are the posted mile markers. "Near" is the nearest community, in a straight line, and is approximate. Carcass and per-mile figures are recorded counts. The CSV also has the share of mule deer at each stretch.</p>
+            <div class="legend">
+                <div><span class="pill pill-a">A · Confirmed</span> Persistent, and also high in police-reported animal crashes (55 mi)</div>
+                <div><span class="pill pill-b">B · Persistent</span> Persistent; too few crash reports in this county to confirm (19 mi)</div>
+                <div><span class="pill pill-c">C · Watch list</span> High overall, but less persistent or not confirmed (30 mi)</div>
+            </div>
+            <div class="scroll">
+            <table>
+            <thead><tr>
+            <th>Site</th><th>Highway</th><th>County</th><th class="num">Mileposts</th><th class="num">Miles</th><th>Near</th>
+            <th class="num">Deer carcasses<br>2016-2025</th><th class="num">Per mile<br>per year</th><th class="num">Daily<br>traffic</th>
+            <th>Confidence</th><th class="num">Years in<br>top 1%</th><th class="num">Lat, Lon</th>
+            </tr></thead>
+            <tbody>
+            <tr class="grp">
+    <td class="num site">1</td>
+    <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
+    <td>Lake</td>
+    <td class="num">77.6–89.5</td>
+    <td class="num">12</td>
+    <td>at Dayton</td>
+    <td class="num">1,059</td>
+    <td class="num">8.8</td>
+    <td class="num">5,450</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">47.8707, -114.2666</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
+    <td>Flathead/Lake</td>
+    <td class="num">90.5–104.5</td>
+    <td class="num">14</td>
+    <td>at Lakeside</td>
+    <td class="num">2,571</td>
+    <td class="num">18.4</td>
+    <td class="num">8,644</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">48.0138, -114.2237</td>
+    </tr><tr class="grp">
+    <td class="num site">2</td>
+    <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
+    <td>Lincoln</td>
+    <td class="num">53.0–54.0</td>
+    <td class="num">1</td>
+    <td>20 mi S of Libby</td>
+    <td class="num">71</td>
+    <td class="num">7.1</td>
+    <td class="num">1,592</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">1 of 6</td>
+    <td class="num">48.1124, -115.4142</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
+    <td>Lincoln</td>
+    <td class="num">56.0–57.0</td>
+    <td class="num">1</td>
+    <td>23 mi S of Libby</td>
+    <td class="num">100</td>
+    <td class="num">10.0</td>
+    <td class="num">1,628</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">48.0798, -115.3794</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
+    <td>Lincoln</td>
+    <td class="num">59.0–65.0</td>
+    <td class="num">6</td>
+    <td>27 mi S of Libby</td>
+    <td class="num">596</td>
+    <td class="num">9.9</td>
+    <td class="num">1,628</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">48.0320, -115.3227</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
+    <td>Lincoln</td>
+    <td class="num">67.0–69.0</td>
+    <td class="num">2</td>
+    <td>26 mi W of Marion</td>
+    <td class="num">150</td>
+    <td class="num">7.5</td>
+    <td class="num">1,628</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">1 of 6</td>
+    <td class="num">48.0785, -115.2257</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
+    <td>Lincoln</td>
+    <td class="num">70.0–73.0</td>
+    <td class="num">3</td>
+    <td>23 mi W of Marion</td>
+    <td class="num">284</td>
+    <td class="num">9.5</td>
+    <td class="num">1,461</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">48.0870, -115.1559</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
+    <td>Lincoln</td>
+    <td class="num">75.0–79.0</td>
+    <td class="num">4</td>
+    <td>19 mi W of Marion</td>
+    <td class="num">408</td>
+    <td class="num">10.2</td>
+    <td class="num">1,741</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">48.0345, -115.0691</td>
+    </tr><tr class="grp">
+    <td class="num site">3</td>
+    <td><img class="shield" src="shields/MT-200.svg" alt="MT-200" title="MT-200" height="24"></td>
+    <td>Cascade</td>
+    <td class="num">128.3–129.3</td>
+    <td class="num">1</td>
+    <td>at Simms</td>
+    <td class="num">113</td>
+    <td class="num">11.3</td>
+    <td class="num">2,030</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">47.4952, -111.9060</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/MT-200.svg" alt="MT-200" title="MT-200" height="24"></td>
+    <td>Cascade</td>
+    <td class="num">131.3–132.3</td>
+    <td class="num">1</td>
+    <td>2 mi SW of Fort Shaw</td>
+    <td class="num">89</td>
+    <td class="num">8.9</td>
+    <td class="num">2,030</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">47.4950, -111.8410</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/MT-200.svg" alt="MT-200" title="MT-200" height="24"></td>
+    <td>Cascade</td>
+    <td class="num">134.3–138.3</td>
+    <td class="num">4</td>
+    <td>2 mi SW of Sun River</td>
+    <td class="num">472</td>
+    <td class="num">11.8</td>
+    <td class="num">2,463</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">47.5168, -111.7560</td>
+    </tr><tr class="grp">
+    <td class="num site">4</td>
+    <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
+    <td>Lincoln</td>
+    <td class="num">165.0–168.0</td>
+    <td class="num">3</td>
+    <td>2 mi SE of Fortine</td>
+    <td class="num">261</td>
+    <td class="num">8.7</td>
+    <td class="num">3,273</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">48.7522, -114.8830</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
+    <td>Lincoln</td>
+    <td class="num">170.0–171.0</td>
+    <td class="num">1</td>
+    <td>2 mi NW of Fortine</td>
+    <td class="num">64</td>
+    <td class="num">6.4</td>
+    <td class="num">3,273</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">1 of 6</td>
+    <td class="num">48.7934, -114.9375</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
+    <td>Lincoln</td>
+    <td class="num">173.0–175.0</td>
+    <td class="num">2</td>
+    <td>5 mi SE of Eureka</td>
+    <td class="num">171</td>
+    <td class="num">8.6</td>
+    <td class="num">3,273</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">48.8367, -114.9687</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
+    <td>Lincoln</td>
+    <td class="num">177.0–178.0</td>
+    <td class="num">1</td>
+    <td>2 mi SE of Eureka</td>
+    <td class="num">81</td>
+    <td class="num">8.1</td>
+    <td class="num">4,450</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">2 of 6</td>
+    <td class="num">48.8660, -115.0273</td>
+    </tr><tr class="grp">
+    <td class="num site">5</td>
+    <td><img class="shield" src="shields/MT-35.svg" alt="MT-35" title="MT-35" height="24"></td>
+    <td>Flathead</td>
+    <td class="num">35.0–40.0</td>
+    <td class="num">5</td>
+    <td>6 mi N of Bigfork</td>
+    <td class="num">463</td>
+    <td class="num">9.3</td>
+    <td class="num">7,643</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">48.1483, -114.1093</td>
+    </tr><tr class="grp">
+    <td class="num site">6</td>
+    <td><img class="shield" src="shields/I-15.svg" alt="I-15" title="I-15" height="24"></td>
+    <td>Beaverhead</td>
+    <td class="num">57.0–60.0</td>
+    <td class="num">3</td>
+    <td>5 mi SW of Dillon</td>
+    <td class="num">334</td>
+    <td class="num">11.1</td>
+    <td class="num">4,490</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">45.1637, -112.7038</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/I-15.svg" alt="I-15" title="I-15" height="24"></td>
+    <td>Beaverhead</td>
+    <td class="num">64.0–65.0</td>
+    <td class="num">1</td>
+    <td>1 mi N of Dillon</td>
+    <td class="num">69</td>
+    <td class="num">6.9</td>
+    <td class="num">4,485</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">1 of 6</td>
+    <td class="num">45.2340, -112.6396</td>
+    </tr><tr class="grp">
+    <td class="num site">7</td>
+    <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
+    <td>Missoula</td>
+    <td class="num">3.0–4.0</td>
+    <td class="num">1</td>
+    <td>9 mi SE of Seeley Lake</td>
+    <td class="num">71</td>
+    <td class="num">7.1</td>
+    <td class="num">3,083</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">47.0504, -113.3892</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
+    <td>Missoula</td>
+    <td class="num">7.0–8.0</td>
+    <td class="num">1</td>
+    <td>6 mi SE of Seeley Lake</td>
+    <td class="num">71</td>
+    <td class="num">7.1</td>
+    <td class="num">3,083</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">47.1013, -113.4022</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
+    <td>Missoula</td>
+    <td class="num">12.0–13.0</td>
+    <td class="num">1</td>
+    <td>2 mi S of Seeley Lake</td>
+    <td class="num">99</td>
+    <td class="num">9.9</td>
+    <td class="num">3,211</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">47.1493, -113.4693</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
+    <td>Missoula</td>
+    <td class="num">15.0–16.0</td>
+    <td class="num">1</td>
+    <td>1 mi NW of Seeley Lake</td>
+    <td class="num">69</td>
+    <td class="num">6.9</td>
+    <td class="num">1,992</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">47.1891, -113.4898</td>
+    </tr><tr class="grp">
+    <td class="num site">8</td>
+    <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
+    <td>Flathead</td>
+    <td class="num">101.1–102.1</td>
+    <td class="num">1</td>
+    <td>2 mi NE of Marion</td>
+    <td class="num">69</td>
+    <td class="num">6.9</td>
+    <td class="num">3,693</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">2 of 6</td>
+    <td class="num">48.1060, -114.6298</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
+    <td>Flathead</td>
+    <td class="num">105.1–107.1</td>
+    <td class="num">2</td>
+    <td>5 mi SW of Kila</td>
+    <td class="num">210</td>
+    <td class="num">10.5</td>
+    <td class="num">3,693</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">2 of 6</td>
+    <td class="num">48.0961, -114.5481</td>
+    </tr><tr class="grp">
+    <td class="num site">9</td>
+    <td><img class="shield" src="shields/MT-28.svg" alt="MT-28" title="MT-28" height="24"></td>
+    <td>Sanders</td>
+    <td class="num">16.0–18.0</td>
+    <td class="num">2</td>
+    <td>8 mi S of Lonepine</td>
+    <td class="num">210</td>
+    <td class="num">10.5</td>
+    <td class="num">2,143</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">2 of 6</td>
+    <td class="num">47.5806, -114.6260</td>
+    </tr><tr class="grp">
+    <td class="num site">10</td>
+    <td><img class="shield" src="shields/MT-287.svg" alt="MT-287" title="MT-287" height="24"></td>
+    <td>Madison</td>
+    <td class="num">24.0–25.0</td>
+    <td class="num">1</td>
+    <td>1 mi N of Alder</td>
+    <td class="num">100</td>
+    <td class="num">10.0</td>
+    <td class="num">1,364</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">45.3420, -112.1143</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/MT-287.svg" alt="MT-287" title="MT-287" height="24"></td>
+    <td>Madison</td>
+    <td class="num">27.0–28.0</td>
+    <td class="num">1</td>
+    <td>4 mi N of Alder</td>
+    <td class="num">79</td>
+    <td class="num">7.9</td>
+    <td class="num">1,730</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">45.3819, -112.1370</td>
+    </tr><tr class="grp">
+    <td class="num site">11</td>
+    <td><img class="shield" src="shields/MT-41.svg" alt="MT-41" title="MT-41" height="24"></td>
+    <td>Madison</td>
+    <td class="num">23.4–25.4</td>
+    <td class="num">2</td>
+    <td>3 mi SW of Twin Bridges</td>
+    <td class="num">176</td>
+    <td class="num">8.8</td>
+    <td class="num">2,871</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">45.5113, -112.3737</td>
+    </tr><tr class="grp">
+    <td class="num site">12</td>
+    <td><img class="shield" src="shields/I-90.svg" alt="I-90" title="I-90" height="24"></td>
+    <td>Mineral</td>
+    <td class="num">44.8–46.8</td>
+    <td class="num">2</td>
+    <td>1 mi NW of Superior</td>
+    <td class="num">159</td>
+    <td class="num">8.0</td>
+    <td class="num">7,565</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">47.2019, -114.9248</td>
+    </tr><tr class="grp">
+    <td class="num site">13</td>
+    <td><img class="shield" src="shields/MT-41.svg" alt="MT-41" title="MT-41" height="24"></td>
+    <td>Madison</td>
+    <td class="num">49.1–50.1</td>
+    <td class="num">1</td>
+    <td>1 mi S of Silver Star</td>
+    <td class="num">89</td>
+    <td class="num">8.9</td>
+    <td class="num">2,326</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">45.6394, -112.3082</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/MT-41.svg" alt="MT-41" title="MT-41" height="24"></td>
+    <td>Madison</td>
+    <td class="num">54.1–55.1</td>
+    <td class="num">1</td>
+    <td>4 mi NE of Silver Star</td>
+    <td class="num">70</td>
+    <td class="num">7.0</td>
+    <td class="num">2,349</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">45.7036, -112.2705</td>
+    </tr><tr class="grp">
+    <td class="num site">14</td>
+    <td><img class="shield" src="shields/US-191.svg" alt="US-191" title="US-191" height="24"></td>
+    <td>Gallatin</td>
+    <td class="num">75.8–76.8</td>
+    <td class="num">1</td>
+    <td>at Gallatin Gateway</td>
+    <td class="num">72</td>
+    <td class="num">7.2</td>
+    <td class="num">16,244</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">5 of 6</td>
+    <td class="num">45.5917, -111.1971</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-191.svg" alt="US-191" title="US-191" height="24"></td>
+    <td>Gallatin</td>
+    <td class="num">78.8–79.8</td>
+    <td class="num">1</td>
+    <td>3 mi N of Gallatin Gateway</td>
+    <td class="num">74</td>
+    <td class="num">7.4</td>
+    <td class="num">13,677</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">5 of 6</td>
+    <td class="num">45.6348, -111.1968</td>
+    </tr><tr class="grp">
+    <td class="num site">15</td>
+    <td><img class="shield" src="shields/MT-287.svg" alt="MT-287" title="MT-287" height="24"></td>
+    <td>Madison</td>
+    <td class="num">34.0–35.0</td>
+    <td class="num">1</td>
+    <td>1 mi NW of Sheridan</td>
+    <td class="num">73</td>
+    <td class="num">7.3</td>
+    <td class="num">1,904</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">45.4697, -112.2063</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/MT-287.svg" alt="MT-287" title="MT-287" height="24"></td>
+    <td>Madison</td>
+    <td class="num">37.0–38.0</td>
+    <td class="num">1</td>
+    <td>4 mi NW of Sheridan</td>
+    <td class="num">72</td>
+    <td class="num">7.2</td>
+    <td class="num">1,843</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">45.4937, -112.2562</td>
+    </tr><tr class="grp">
+    <td class="num site">16</td>
+    <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
+    <td>Lake</td>
+    <td class="num">61.5–62.5</td>
+    <td class="num">1</td>
+    <td>1 mi NW of Polson</td>
+    <td class="num">68</td>
+    <td class="num">6.8</td>
+    <td class="num">11,507</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">5 of 6</td>
+    <td class="num">47.7024, -114.1820</td>
+    </tr><tr class="cont">
+    <td class="num site"></td>
+    <td><img class="shield" src="shields/US-93.svg" alt="US-93" title="US-93" height="24"></td>
+    <td>Lake</td>
+    <td class="num">63.5–64.5</td>
+    <td class="num">1</td>
+    <td>3 mi NW of Polson</td>
+    <td class="num">75</td>
+    <td class="num">7.5</td>
+    <td class="num">11,507</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">47.7251, -114.2082</td>
+    </tr><tr class="grp">
+    <td class="num site">17</td>
+    <td><img class="shield" src="shields/I-90.svg" alt="I-90" title="I-90" height="24"><img class="shield" src="shields/US-191.svg" alt="US-191" title="US-191" height="24"></td>
+    <td>Park</td>
+    <td class="num">332.2–333.2</td>
+    <td class="num">1</td>
+    <td>2 mi SW of Livingston</td>
+    <td class="num">134</td>
+    <td class="num">13.4</td>
+    <td class="num">16,106</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">45.6443, -110.5785</td>
+    </tr><tr class="grp">
+    <td class="num site">18</td>
+    <td><img class="shield" src="shields/US-2.svg" alt="US-2" title="US-2" height="24"></td>
+    <td>Flathead</td>
+    <td class="num">88.1–90.1</td>
+    <td class="num">2</td>
+    <td>9 mi W of Marion</td>
+    <td class="num">133</td>
+    <td class="num">6.7</td>
+    <td class="num">2,220</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">2 of 6</td>
+    <td class="num">48.0406, -114.8342</td>
+    </tr><tr class="grp">
+    <td class="num site">19</td>
+    <td><img class="shield" src="shields/MT-287.svg" alt="MT-287" title="MT-287" height="24"></td>
+    <td>Madison</td>
+    <td class="num">1.0–2.0</td>
+    <td class="num">1</td>
+    <td>at Ennis</td>
+    <td class="num">122</td>
+    <td class="num">12.2</td>
+    <td class="num">3,587</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">45.3330, -111.7411</td>
+    </tr><tr class="grp">
+    <td class="num site">20</td>
+    <td><img class="shield" src="shields/US-89.svg" alt="US-89" title="US-89" height="24"></td>
+    <td>Park</td>
+    <td class="num">51.2–52.2</td>
+    <td class="num">1</td>
+    <td>3 mi S of Livingston</td>
+    <td class="num">121</td>
+    <td class="num">12.1</td>
+    <td class="num">6,708</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">45.6247, -110.5779</td>
+    </tr><tr class="grp">
+    <td class="num site">21</td>
+    <td><img class="shield" src="shields/US-12.svg" alt="US-12" title="US-12" height="24"></td>
+    <td>Lewis And Clark</td>
+    <td class="num">39.0–40.0</td>
+    <td class="num">1</td>
+    <td>3 mi W of Helena</td>
+    <td class="num">93</td>
+    <td class="num">9.3</td>
+    <td class="num">6,084</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">46.5978, -112.1040</td>
+    </tr><tr class="grp">
+    <td class="num site">22</td>
+    <td><img class="shield" src="shields/I-15.svg" alt="I-15" title="I-15" height="24"></td>
+    <td>Cascade</td>
+    <td class="num">252.5–253.5</td>
+    <td class="num">1</td>
+    <td>3 mi SW of Cascade</td>
+    <td class="num">83</td>
+    <td class="num">8.3</td>
+    <td class="num">4,426</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">47.2403, -111.7312</td>
+    </tr><tr class="grp">
+    <td class="num site">23</td>
+    <td><img class="shield" src="shields/US-287.svg" alt="US-287" title="US-287" height="24"></td>
+    <td>Madison</td>
+    <td class="num">47.1–48.1</td>
+    <td class="num">1</td>
+    <td>2 mi SE of Ennis</td>
+    <td class="num">77</td>
+    <td class="num">7.7</td>
+    <td class="num">2,651</td>
+    <td><span class="pill pill-b" title="Persistent; too few crash reports in this county to confirm">B · Persistent</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">45.3380, -111.7078</td>
+    </tr><tr class="grp">
+    <td class="num site">24</td>
+    <td><img class="shield" src="shields/US-287.svg" alt="US-287" title="US-287" height="24"></td>
+    <td>Madison</td>
+    <td class="num">54.1–55.1</td>
+    <td class="num">1</td>
+    <td>at Mc Allister</td>
+    <td class="num">74</td>
+    <td class="num">7.4</td>
+    <td class="num">4,187</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">45.4288, -111.7313</td>
+    </tr><tr class="grp">
+    <td class="num site">25</td>
+    <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
+    <td>Missoula</td>
+    <td class="num">41.1–42.1</td>
+    <td class="num">1</td>
+    <td>7 mi NW of Condon</td>
+    <td class="num">74</td>
+    <td class="num">7.4</td>
+    <td class="num">1,544</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">47.5209, -113.7030</td>
+    </tr><tr class="grp">
+    <td class="num site">26</td>
+    <td><img class="shield" src="shields/MT-200.svg" alt="MT-200" title="MT-200" height="24"><img class="shield" src="shields/US-89.svg" alt="US-89" title="US-89" height="24"></td>
+    <td>Cascade</td>
+    <td class="num">7.5–8.5</td>
+    <td class="num">1</td>
+    <td>2 mi E of Sun River</td>
+    <td class="num">69</td>
+    <td class="num">6.9</td>
+    <td class="num">4,500</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">3 of 6</td>
+    <td class="num">47.5419, -111.6895</td>
+    </tr><tr class="grp">
+    <td class="num site">27</td>
+    <td><img class="shield" src="shields/MT-35.svg" alt="MT-35" title="MT-35" height="24"></td>
+    <td>Flathead</td>
+    <td class="num">28.0–29.0</td>
+    <td class="num">1</td>
+    <td>3 mi S of Bigfork</td>
+    <td class="num">68</td>
+    <td class="num">6.8</td>
+    <td class="num">6,420</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">1 of 6</td>
+    <td class="num">48.0270, -114.0709</td>
+    </tr><tr class="grp">
+    <td class="num site">28</td>
+    <td><img class="shield" src="shields/I-15.svg" alt="I-15" title="I-15" height="24"></td>
+    <td>Lewis And Clark</td>
+    <td class="num">191.4–192.4</td>
+    <td class="num">1</td>
+    <td>4 mi NW of Clancy</td>
+    <td class="num">67</td>
+    <td class="num">6.7</td>
+    <td class="num">25,860</td>
+    <td><span class="pill pill-a" title="Persistent, and also high in police-reported animal crashes">A · Confirmed</span></td>
+    <td class="num">4 of 6</td>
+    <td class="num">46.5886, -111.9954</td>
+    </tr><tr class="grp">
+    <td class="num site">29</td>
+    <td><img class="shield" src="shields/MT-83.svg" alt="MT-83" title="MT-83" height="24"></td>
+    <td>Lake</td>
+    <td class="num">55.1–56.1</td>
+    <td class="num">1</td>
+    <td>16 mi NE of Pablo</td>
+    <td class="num">67</td>
+    <td class="num">6.7</td>
+    <td class="num">1,405</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">1 of 6</td>
+    <td class="num">47.7048, -113.8132</td>
+    </tr><tr class="grp">
+    <td class="num site">30</td>
+    <td><img class="shield" src="shields/MT-35.svg" alt="MT-35" title="MT-35" height="24"></td>
+    <td>Lake</td>
+    <td class="num">3.0–4.0</td>
+    <td class="num">1</td>
+    <td>5 mi E of Polson</td>
+    <td class="num">64</td>
+    <td class="num">6.4</td>
+    <td class="num">4,292</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">1 of 6</td>
+    <td class="num">47.6903, -114.0525</td>
+    </tr><tr class="grp">
+    <td class="num site">31</td>
+    <td><img class="shield" src="shields/MT-82.svg" alt="MT-82" title="MT-82" height="24"></td>
+    <td>Flathead</td>
+    <td class="num">4.0–5.1</td>
+    <td class="num">1</td>
+    <td>5 mi E of Somers</td>
+    <td class="num">64</td>
+    <td class="num">6.4</td>
+    <td class="num">7,826</td>
+    <td><span class="pill pill-c" title="High overall, but less persistent or not confirmed">C · Watch list</span></td>
+    <td class="num">1 of 6</td>
+    <td class="num">48.0949, -114.1400</td>
+    </tr>
+            </tbody>
+            </table>
+            </div>
+        </div>
+        <div class="container"><div class="prose fine">
+            <h2>How sites were chosen</h2>
+            <p>Each 1-mile stretch of state-maintained highway gets an expected number of deer carcasses per mile, from a model of traffic, road type and terrain combined with what was actually recorded (the Highway Safety Manual's Empirical Bayes method). The top 1% of miles are shown. "Years in top 1%" counts how many of six overlapping 5-year periods (2016-20 through 2021-25) the stretch ranked in the top 1%.</p>
+            <p>These are carcasses recorded by MDT crews, so they undercount collisions, and recording varies a great deal by area. A road missing from this list is not necessarily safe. About half of a top-1% list changes over four years, so the list should be recomputed every year. Mule deer and white-tailed deer hotspots differ, and elk and moose are not included.</p>
+            <p>Data: Montana Department of Transportation (carcass, crash and traffic records); USGS hydrography; Montana State Library. Highway shields: Wikimedia Commons, public domain. Analysis and map: Ben Oliver, December 2026. Not peer reviewed.</p>
+        </div></div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <span>Ben Oliver · Missoula, Montana</span>
+            <span class="links">
+                <a href="mailto:benoliver47@gmail.com">Email</a>
+                <a href="https://github.com/benolivr">GitHub</a>
+                <a href="https://www.linkedin.com/in/benolivr/">LinkedIn</a>
+                <a href="https://twitter.com/__duk">Twitter</a>
+                <a href="https://steamcommunity.com/id/duk_">Steam</a>
+                <a href="https://open.spotify.com/user/formerly_spicy">Spotify</a>
+                <a href="https://discordapp.com/users/171664409242894336">Discord</a>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>
